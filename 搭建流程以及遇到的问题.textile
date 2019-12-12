@@ -1,41 +1,75 @@
-`wget https://www.openssl.org/source/openssl-1.0.1t.tar.gz 
+wget https://www.openssl.org/source/openssl-1.0.1t.tar.gz
+
 tar -xzvf ./openssl-1.0.1t.tar.gz 
+
 mv openssl-1.0.1t/* some-mmorpg/3rd/openssl 
+
 cd some-mmorpg/3rd/openssl 
+
 ./config –prefix=/usr/local/ssl –openssldir=/usr/local/ssl enable-shared 
+
 make && make install
+
 cd some-mmorpg/server 
+
 make all 
+
 ./some-mmorpg/tool/setup/setup 
 
+=================================
 
 cd some-mmorpg/3rd
+
 sudo git clone https://github.com/cloudwu/skynet.git  
+
 cd skynet
+
 git checkout fd1b230    
+
 sudo apt-get install autoconf
+
 sudo apt-get install libreadline-dev
+
 cd skynet
+
 sudo make linux
 
+========================================
+
 wget http://download.redis.io/releases/redis-4.0.9.tar.gz
+
 tar xzf redis-4.0.9.tar.gz
+
 sudo mv ./redis-4.0.9 /usr/local/redis/
+
 cd /usr/local/redis/
+
 sudo make
+
 sudo make test
+
 sudo make install
+
 cd /usr/local/bin
+
 ls -all
+
 sudo cp /usr/local/redis/redis.conf /etc/redis/
 
+
 ./some-mmorpg/var/redis-start 
+
 cd some-mmorpg/server 
+
 ./run 
 
+=============================================
 cd client
+
 ./run
+
 character_create character = {name='tom', race = 'human', class = 'warrior' }
+
 lualib/agent/character_handler.lua
+
 unhandled message 
-`
